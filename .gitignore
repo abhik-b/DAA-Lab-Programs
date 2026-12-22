@@ -1,0 +1,12 @@
+# Java compiled files
+*.class
+
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
