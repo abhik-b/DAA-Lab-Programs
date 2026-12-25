@@ -1,0 +1,58 @@
+def transitive_closure(reachability):
+    vertex_count = len(reachability)
+
+    for intermediate in range(vertex_count):
+        for start in range(vertex_count):
+            for end in range(vertex_count):
+                if (
+                    reachability[start][intermediate] == 1
+                    and reachability[intermediate][end] == 1
+                ):
+                    reachability[start][end] = 1
+
+
+def print_matrix(matrix):
+    for row in matrix:
+        print(*row)
+
+
+def main():
+    # The diagonal is 1 because every vertex is reachable from itself.
+    reachability = [
+        [1, 1, 0, 0],
+        [0, 1, 1, 0],
+        [0, 0, 1, 1],
+        [0, 0, 0, 1],
+    ]
+
+    transitive_closure(reachability)
+
+    print("Transitive closure:")
+    print_matrix(reachability)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# Dry run:
+# Initial reachability:
+# 1 1 0 0
+# 0 1 1 0
+# 0 0 1 1
+# 0 0 0 1
+#
+# 1. Use vertex 0 as an intermediate:
+#    No new path is found.
+# 2. Use vertex 1 as an intermediate:
+#    Since 0 reaches 1 and 1 reaches 2, mark 0 -> 2.
+# 3. Use vertex 2 as an intermediate:
+#    Since 0 and 1 reach 2, and 2 reaches 3, mark 0 -> 3 and 1 -> 3.
+# 4. Use vertex 3 as an intermediate:
+#    No new path is found.
+#
+# Final closure:
+# 1 1 1 1
+# 0 1 1 1
+# 0 0 1 1
+# 0 0 0 1
