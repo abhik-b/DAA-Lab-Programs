@@ -56,7 +56,7 @@ if __name__ == "__main__":
 #
 # Row positions by column (0-based): [1, 3, 0, 2]
 # Board:
-# . Q . .
-# . . . Q
-# Q . . .
 # . . Q .
+# Q . . .
+# . . . Q
+# . Q . .

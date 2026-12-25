@@ -59,8 +59,8 @@ Dry run for a 4 x 4 board:
 
 Row positions by column (0-based): [1, 3, 0, 2]
 Board:
-. Q . .
-. . . Q
-Q . . .
 . . Q .
+Q . . .
+. . . Q
+. Q . .
 */
